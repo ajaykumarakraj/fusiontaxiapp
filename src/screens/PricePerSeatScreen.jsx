@@ -71,7 +71,7 @@ const PricePerSeatScreen = ({ navigation, route }) => {
           <Icon
             name="cash-outline"
             size={42}
-            color="#1976D2"
+            color="#0f3b60"
           />
         </View>
 
@@ -163,7 +163,7 @@ const PricePerSeatScreen = ({ navigation, route }) => {
             <Icon
               name="people-outline"
               size={22}
-              color="#1976D2"
+              color="#0f3b60"
             />
 
             <Text style={styles.infoText}>
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   adjustText: {
     fontSize: 28,
     fontWeight: '600',
-    color: '#1976D2',
+    color: '#0f3b60',
     lineHeight: 30,
   },
 
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 40,
     fontWeight: '800',
-    color: '#1976D2',
+    color: '#0f3b60',
   },
 
   perSeat: {
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
 
   infoText: {
     marginLeft: 8,
-    color: '#1976D2',
+    color: '#0f3b60',
     fontSize: 15,
     fontWeight: '600',
   },
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
   continueButton: {
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#1976D2',
+    backgroundColor: '#0f3b60',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

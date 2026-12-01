@@ -16,7 +16,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import axios from 'axios';
 import * as Keychain from 'react-native-keychain';
 const API_URL =
-  'https://api.squarebigha.com/oldApi/api/v1/rides/search';
+  'https://api.fusiontaxi.com/api/v1/rides/search';
 
 const RideList = ({ route }) => {
   const navigation = useNavigation();
@@ -252,10 +252,10 @@ const RideList = ({ route }) => {
             <View style={styles.avatar}>
               {avatarUri ? (
                 <View style={styles.avatarFallback}>
-                  <Icon name="person" size={27} color="#e34242" />
+                  <Icon name="person" size={27} color="#0f3b60" />
                 </View>
               ) : (
-                <Icon name="person" size={27} color="#e34242" />
+                <Icon name="person" size={27} color="#0f3b60" />
               )}
             </View>
 
@@ -356,7 +356,7 @@ const RideList = ({ route }) => {
     if (loading) {
       return (
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color="#ed3939" />
+          <ActivityIndicator size="large" color="#0f3b60" />
           <Text style={styles.stateTitle}>Finding your ride...</Text>
           <Text style={styles.stateSubtitle}>
             Searching available rides for your route
@@ -369,7 +369,7 @@ const RideList = ({ route }) => {
       return (
         <View style={styles.stateContainer}>
           <View style={styles.stateIcon}>
-            <Icon name="cloud-offline-outline" size={34} color="#ed3939" />
+            <Icon name="cloud-offline-outline" size={34} color="#0f3b60" />
           </View>
           <Text style={styles.stateTitle}>Couldn't load rides</Text>
           <Text style={styles.stateSubtitle}>{error}</Text>
@@ -387,7 +387,7 @@ const RideList = ({ route }) => {
     return (
       <View style={styles.stateContainer}>
         <View style={styles.stateIcon}>
-          <Icon name="car-sport-outline" size={36} color="#ed3939" />
+          <Icon name="car-sport-outline" size={36} color="#0f3b60" />
         </View>
         <Text style={styles.stateTitle}>No rides found</Text>
         <Text style={styles.stateSubtitle}>
@@ -448,12 +448,12 @@ const RideList = ({ route }) => {
 
         <View style={styles.summaryMeta}>
           <View style={styles.metaItem}>
-            <Icon name="calendar-outline" size={15} color="#ed3939" />
+            <Icon name="calendar-outline" size={15} color="#0f3b60" />
             <Text style={styles.metaText}>{date || 'Date not selected'}</Text>
           </View>
 
           <View style={styles.metaItem}>
-            <Icon name="people-outline" size={16} color="#ed3939" />
+            <Icon name="people-outline" size={16} color="#0f3b60" />
             <Text style={styles.metaText}>
               {persons} {Number(persons) === 1 ? 'passenger' : 'passengers'}
             </Text>
@@ -486,7 +486,7 @@ const RideList = ({ route }) => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => fetchRides(true)}
-            tintColor="#ed3939"
+            tintColor="#0f3b60"
           />
         }
         ListEmptyComponent={renderEmpty}
@@ -556,7 +556,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 2,
-    backgroundColor: '#ed3939',
+    backgroundColor: '#0f3b60',
     marginRight: 7,
   },
   summaryCity: {
@@ -674,7 +674,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#e73535',
+    color: '#0f3b60',
   },
   perSeat: {
     color: '#999',
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 2,
-    backgroundColor: '#ed3939',
+    backgroundColor: '#0f3b60',
   },
   routeDetails: {
     flex: 1,
@@ -774,7 +774,7 @@ const styles = StyleSheet.create({
   viewRide: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ed3939',
+    backgroundColor: '#0f3b60',
     borderRadius: 9,
     paddingVertical: 9,
     paddingHorizontal: 12,
@@ -816,7 +816,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   retryButton: {
-    backgroundColor: '#ed3939',
+    backgroundColor: '#0f3b60',
     paddingVertical: 12,
     paddingHorizontal: 25,
     borderRadius: 10,

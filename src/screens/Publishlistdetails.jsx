@@ -48,7 +48,7 @@ const getpassenger=async()=>{
             setRidesData([]);
             return;
           }
-    const res=await axios.get(`https://api.squarebigha.com/oldApi/api/v1/rides/${ride.uuid}/bookings`,{
+    const res=await axios.get(`https://api.fusiontaxi.com/api/v1/rides/${ride.uuid}/bookings`,{
       headers:{
         Authorization: `Bearer ${credentials.password}`,
       }

@@ -46,7 +46,7 @@ const VerifyKYC = () => {
         <Icon
           name="shield-checkmark-outline"
           size={24}
-          color={kycStatus === "Verified" ? "green" : "#f40b0f"}
+          color={kycStatus === "Verified" ? "green" : "#0f3b60"}
         />
         <Text style={styles.statusText}>
           Status: <Text style={styles.status}>{kycStatus}</Text>
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#f5f5f5",
   },
   header: {
-    backgroundColor: "#f40b0f",
+    backgroundColor: "#0f3b60",
     padding: 25,
   },
   headerTitle: {
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   submitBtn: {
-    backgroundColor: "#f40b0f",
+    backgroundColor: "#0f3b60",
     margin: 20,
     padding: 15,
     borderRadius: 8,

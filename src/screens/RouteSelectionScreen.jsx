@@ -28,7 +28,7 @@ import * as Keychain from 'react-native-keychain';
 import polyline from '@mapbox/polyline';
 
 const API_URL =
-  'https://api.squarebigha.com/oldApi/api/v1';
+  'https://api.fusiontaxi.com/api/v1';
 
 
 // --------------------------------------------------
@@ -1006,7 +1006,7 @@ const selectedStopObjects = routeCities
           >
             <ActivityIndicator
               size="small"
-              color="#2878E8"
+              color="#0f3b60"
             />
 
             <Text
@@ -1141,7 +1141,7 @@ const selectedStopObjects = routeCities
                     routeCoordinates
                   }
                   strokeWidth={5}
-                  strokeColor="#2878E8"
+                  strokeColor="#0f3b60"
                 />
 
 
@@ -1573,7 +1573,7 @@ const styles = StyleSheet.create({
   locationText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#2878E8',
+    color: '#0f3b60',
   },
 
   cityText: {
@@ -1638,14 +1638,14 @@ const styles = StyleSheet.create({
   },
 
   selectedDropdownText: {
-    color: '#2878E8',
+    color: '#0f3b60',
     fontWeight: '700',
   },
 
   checkIcon: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#2878E8',
+    color: '#0f3b60',
   },
 
 
@@ -1718,7 +1718,7 @@ const styles = StyleSheet.create({
   routeInfoValue: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#2878E8',
+    color: '#0f3b60',
   },
 
   routeInfoDivider: {
@@ -1783,7 +1783,7 @@ const styles = StyleSheet.create({
     height: 32,
     paddingHorizontal: 8,
     borderRadius: 16,
-    backgroundColor: '#2878E8',
+    backgroundColor: '#0f3b60',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1822,7 +1822,7 @@ const styles = StyleSheet.create({
     width: 15,
     height: 15,
     borderRadius: 8,
-    backgroundColor: '#2878E8',
+    backgroundColor: '#0f3b60',
     borderWidth: 3,
     borderColor: '#DDEBFF',
     zIndex: 2,
@@ -1847,7 +1847,7 @@ const styles = StyleSheet.create({
   },
 
   selectedCityDot: {
-    backgroundColor: '#2878E8',
+    backgroundColor: '#0f3b60',
   },
 
   timelineLine: {
@@ -1875,7 +1875,7 @@ const styles = StyleSheet.create({
   startLabel: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#2878E8',
+    color: '#0f3b60',
     marginBottom: 3,
   },
 
@@ -1924,7 +1924,7 @@ const styles = StyleSheet.create({
   },
 
   selectedCityName: {
-    color: '#2878E8',
+    color: '#0f3b60',
   },
 
   stopText: {
@@ -1959,7 +1959,7 @@ const styles = StyleSheet.create({
 
   plusText: {
     fontSize: 22,
-    color: '#2878E8',
+    color: '#0f3b60',
     fontWeight: '500',
     lineHeight: 24,
   },
@@ -2036,7 +2036,7 @@ const styles = StyleSheet.create({
   summaryCountNumber: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#2878E8',
+    color: '#0f3b60',
   },
 
   summaryCountLabel: {
@@ -2093,7 +2093,7 @@ const styles = StyleSheet.create({
   continueButton: {
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#2878E8',
+    backgroundColor: '#0f3b60',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -2128,7 +2128,7 @@ const styles = StyleSheet.create({
 
 searchIcon: {
   fontSize: 24,
-  color: '#2878E8',
+  color: '#0f3b60',
   marginRight: 10,
 },
 

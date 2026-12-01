@@ -165,7 +165,7 @@ console.log("SelectDateScreen - rideData:", rideData);
 
       {/* Selected Date */}
       <View style={styles.selectedCard}>
-        <Icon name="calendar-outline" size={28} color="#1976D2" />
+        <Icon name="calendar-outline" size={28} color="#0f3b60" />
 
         <View style={{ marginLeft: 12 }}>
           <Text style={styles.selectedLabel}>Selected Date</Text>
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
   selectedDate: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#1976D2",
+    color: "#0f3b60",
   },
 
   calendarContainer: {
@@ -399,7 +399,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
 
   todayBox: {
     borderWidth: 1,
-    borderColor: "#1976D2",
+    borderColor: "#0f3b60",
     borderRadius: 21,
     width: 42,
     height: 42,
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
   },
 
   todayDateText: {
-    color: "#1976D2",
+    color: "#0f3b60",
     fontWeight: "700",
   },
 
@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
     right: 16,
     height: 54,
     borderRadius: 14,
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",

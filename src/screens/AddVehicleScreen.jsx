@@ -151,7 +151,7 @@ const credentials = await Keychain.getGenericPassword();
     const token = credentials.password;
       // Apna actual API URL yahan lagaye
       const response = await axios.post(
-        'https://api.squarebigha.com/oldApi/api/v1/vehicles',
+        'https://api.fusiontaxi.com/api/v1/vehicles',
         vehicleData,
         {
           headers: {

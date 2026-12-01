@@ -13,7 +13,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import axios from 'axios';
 import * as Keychain from 'react-native-keychain';
 
-const API_URL = 'https://api.squarebigha.com/oldApi/api/v1/rides';
+const API_URL = 'https://api.fusiontaxi.com/api/v1/rides';
 
 const ReviewRide = ({ navigation, route }) => {
   const rideData = route?.params?.rideData || {};
@@ -295,7 +295,7 @@ estimated_duration_second:rideData.duration_seconds
 
           <View style={styles.infoRow}>
             <View style={styles.infoIcon}>
-              <Icon name="calendar-outline" size={23} color="#1976D2" />
+              <Icon name="calendar-outline" size={23} color="#0f3b60" />
             </View>
 
             <View>
@@ -310,7 +310,7 @@ estimated_duration_second:rideData.duration_seconds
 
           <View style={styles.infoRow}>
             <View style={styles.infoIcon}>
-              <Icon name="time-outline" size={23} color="#1976D2" />
+              <Icon name="time-outline" size={23} color="#0f3b60" />
             </View>
 
             <View>
@@ -327,7 +327,7 @@ estimated_duration_second:rideData.duration_seconds
           <Text style={styles.cardTitle}>Trip Information</Text>
 
           <View style={styles.tripInfoRow}>
-            <Icon name="navigate-outline" size={23} color="#1976D2" />
+            <Icon name="navigate-outline" size={23} color="#0f3b60" />
 
             <View style={styles.tripInfoText}>
               <Text style={styles.infoLabel}>TOTAL DISTANCE</Text>
@@ -342,7 +342,7 @@ estimated_duration_second:rideData.duration_seconds
           <View style={styles.divider} />
 
           <View style={styles.tripInfoRow}>
-            <Icon name="hourglass-outline" size={23} color="#1976D2" />
+            <Icon name="hourglass-outline" size={23} color="#0f3b60" />
 
             <View style={styles.tripInfoText}>
               <Text style={styles.infoLabel}>ESTIMATED DURATION</Text>
@@ -364,7 +364,7 @@ estimated_duration_second:rideData.duration_seconds
           <View style={styles.cardHeader}>
             <Text style={styles.cardTitle}>Vehicle Details</Text>
 
-            <Icon name="car-sport-outline" size={25} color="#1976D2" />
+            <Icon name="car-sport-outline" size={25} color="#0f3b60" />
           </View>
 
           <Text style={styles.carName}>
@@ -415,7 +415,7 @@ estimated_duration_second:rideData.duration_seconds
           <View style={styles.detailsGrid}>
             <View style={styles.detailBox}>
               <View style={styles.detailIcon}>
-                <Icon name="people-outline" size={25} color="#1976D2" />
+                <Icon name="people-outline" size={25} color="#0f3b60" />
               </View>
 
               <Text style={styles.detailLabel}>PASSENGERS</Text>
@@ -428,7 +428,7 @@ estimated_duration_second:rideData.duration_seconds
 
             <View style={styles.detailBox}>
               <View style={styles.detailIcon}>
-                <Icon name="cash-outline" size={25} color="#1976D2" />
+                <Icon name="cash-outline" size={25} color="#0f3b60" />
               </View>
 
               <Text style={styles.detailLabel}>PRICE / SEAT</Text>
@@ -565,7 +565,7 @@ const styles = StyleSheet.create({
   },
 
   editText: {
-    color: '#1976D2',
+    color: '#0f3b60',
     fontSize: 14,
     fontWeight: '700',
   },
@@ -584,7 +584,7 @@ const styles = StyleSheet.create({
     width: 13,
     height: 13,
     borderRadius: 7,
-    backgroundColor: '#1976D2',
+    backgroundColor: '#0f3b60',
     marginTop: 4,
   },
 
@@ -736,7 +736,7 @@ const styles = StyleSheet.create({
   postButton: {
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#1976D2',
+    backgroundColor: '#0f3b60',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

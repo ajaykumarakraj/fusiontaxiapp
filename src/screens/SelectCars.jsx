@@ -39,7 +39,7 @@ const getcars = async () => {
 
     const token = credentials.password;
 
-    const response = await axios.get('https://api.squarebigha.com/oldApi/api/v1/vehicles',{
+    const response = await axios.get('https://api.fusiontaxi.com/api/v1/vehicles',{
       headers: {
         'Authorization': `Bearer ${token}`,
       },
@@ -94,7 +94,7 @@ const getcars = async () => {
         <Ionicons
           name="car-sport-outline"
           size={32}
-          color={isSelected ? "#fff" : "#2563EB"}
+          color={isSelected ? "#fff" : "#0f3b60"}
         />
       </View>
 
@@ -170,7 +170,22 @@ const getcars = async () => {
           Select the car you will use for this ride
         </Text>
       </View>
+{/* Add New Car Button */}
+<TouchableOpacity
+  style={styles.addCarButton}
+  activeOpacity={0.8}
+  onPress={() =>
+    navigation.navigate('AddVehicle', {
+      rideData: rideData,
+    })
+  }
+>
+  <Ionicons name="add-circle-outline" size={23} color="#0f3b60" />
 
+  <Text style={styles.addCarText}>Add New Car</Text>
+
+  <Ionicons name="chevron-forward" size={20} color="#0f3b60" />
+</TouchableOpacity>
       {/* Car List */}
       <FlatList
         data={cars}
@@ -271,7 +286,7 @@ const styles = StyleSheet.create({
   },
 
   selectedCarCard: {
-    borderColor: "#2563EB",
+    borderColor: "#0f3b60",
     backgroundColor: "#EFF6FF",
   },
 
@@ -286,7 +301,7 @@ const styles = StyleSheet.create({
   },
 
   selectedIconContainer: {
-    backgroundColor: "#2563EB",
+    backgroundColor: "#0f3b60",
   },
 
   carInfo: {
@@ -328,14 +343,14 @@ const styles = StyleSheet.create({
   },
 
   radioSelected: {
-    borderColor: "#2563EB",
+    borderColor: "#0f3b60",
   },
 
   radioDot: {
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: "#2563EB",
+    backgroundColor: "#0f3b60",
   },
 
   bottomContainer: {
@@ -352,7 +367,7 @@ const styles = StyleSheet.create({
   continueButton: {
     height: 52,
     borderRadius: 12,
-    backgroundColor: "#2563EB",
+    backgroundColor: "#0f3b60",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -368,4 +383,27 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginRight: 8,
   },
+  addCarButton: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  backgroundColor: '#FFFFFF',
+  marginHorizontal: 20,
+  marginTop: 12,
+  marginBottom: 5,
+  paddingHorizontal: 16,
+  paddingVertical: 15,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: '#0f3b60',
+  borderStyle: 'dashed',
+},
+
+addCarText: {
+  flex: 1,
+  fontSize: 15,
+  fontWeight: '700',
+  color: '#0f3b60',
+  marginLeft: 10,
+},
 });

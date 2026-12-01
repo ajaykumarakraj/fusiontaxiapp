@@ -69,7 +69,7 @@ const handleGoogleLogin = async () => {
     }; 
 
     const response = await axios.post(
-      'https://api.squarebigha.com/oldApi/api/v1/auth/social-login',
+      'https://api.fusiontaxi.com/api/v1/auth/social-login',
       payload,
     );
 
@@ -178,7 +178,7 @@ const FACEBOOK_APP_ID = '1618522646309559';
     };
 
     const response = await axios.post(
-      'https://api.squarebigha.com/oldApi/api/v1/auth/social-login',
+      'https://api.fusiontaxi.com/api/v1/auth/social-login',
       payload,
     );
 

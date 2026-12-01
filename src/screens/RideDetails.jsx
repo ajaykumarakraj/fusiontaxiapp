@@ -15,7 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 import axios from 'axios';
 import * as Keychain from 'react-native-keychain';
 
-const API_BASE = 'https://api.squarebigha.com/oldApi/api/v1';
+const API_BASE = 'https://api.fusiontaxi.com/api/v1';
 
 const RideDetails = ({ route }) => {
   const navigation = useNavigation();
@@ -43,7 +43,7 @@ const formatDuration = (seconds) => {
 
 
 const booking=async()=>{
-
+//  navigation.navigate('BookingConfirmation');
 try {
   // console.log("run tha code")
   const credentials = await Keychain.getGenericPassword();
@@ -63,14 +63,15 @@ try {
 
       }
       console.log("post data",payload)
-  const res=await axios.post(`https://api.squarebigha.com/oldApi/api/v1/rides/${ride.uuid}/book`,payload,{
+  const res=await axios.post(`https://api.fusiontaxi.com/api/v1/rides/${ride.uuid}/book`,payload,{
     headers:{
       Authorization:`Bearer ${token}`
     }
   })
   if(res.data.success){
-    navigation.navigate('Home')
-  console.log("response",res.data)
+      console.log("response",res.data)
+    navigation.navigate('BookingConfirmation', { bookingData: res.data.data });
+
   }
 
 } catch (error) {
@@ -144,7 +145,7 @@ try {
 
   const InfoRow = ({ icon, label, value }) => (
     <View style={styles.infoRow}>
-      <Icon name={icon} size={20} color="#f40b0f" />
+      <Icon name={icon} size={20} color="#0f3b60" />
       <View style={styles.infoContent}>
         <Text style={styles.label}>{label}</Text>
         <Text style={styles.value}>{String(value ?? 'Not specified')}</Text>
@@ -155,7 +156,7 @@ try {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#f40b0f" />
+        <ActivityIndicator size="large" color="#0f3b60" />
         <Text style={styles.loadingText}>Loading ride details...</Text>
       </View>
     );
@@ -427,7 +428,7 @@ console.log("rideDetail",rideDetail)
           <Icon
             name="location-outline"
             size={20}
-            color="#f40b0f"
+            color="#0f3b60"
           />
 
           <View style={{ flex: 1 }}>
@@ -508,7 +509,7 @@ const styles = StyleSheet.create({
     color: '#555',
   },
   backText: {
-    color: '#f40b0f',
+    color: '#0f3b60',
     marginTop: 12,
   },
   header: {
@@ -605,7 +606,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 27,
     fontWeight: '800',
-    color: '#f40b0f',
+    color: '#0f3b60',
     marginBottom: 10,
   },
   perSeat: {
@@ -635,7 +636,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#f40b0f',
+    backgroundColor: '#0f3b60',
     padding: 16,
     borderRadius: 12,
     marginBottom: 25,
@@ -655,7 +656,7 @@ const styles = StyleSheet.create({
 
 bookBtn: {
   height: 52,
-  backgroundColor: '#007bff',
+  backgroundColor: '#0f3b60',
   borderRadius: 12,
   flexDirection: 'row',
   justifyContent: 'center',

@@ -63,7 +63,7 @@ const KycDocuments = ({ navigation }) => {
           onPress={() => navigation.navigate("VerifyKYC", { type: doc.title })}
         >
           <View style={styles.left}>
-            <Icon name={doc.icon} size={26} color="#f40b0f" />
+            <Icon name={doc.icon} size={26} color="#0f3b60" />
           </View>
 
           <View style={styles.center}>
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#f5f5f5",
   },
   header: {
-    backgroundColor: "#f40b0f",
+    backgroundColor: "#0f3b60",
     padding: 22,
   },
   headerTitle: {

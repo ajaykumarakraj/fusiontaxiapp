@@ -28,7 +28,7 @@ import CustomerDetailsScreen from "../screens/CustomerDetailsScreen"
 import ChatScreen from "../screens/ChatScreen"
 import NewPublishScreen from "../screens/NewPublishScreen"
 import PublishSuccess from "../screens/PublishSuccessScreen"
-// import myridelistdetails from "../screens/myridelistdetails"
+import BookingConfirmation from "../screens/BookingConfirmation"
 import New from "../screens/New"
 import Myridelistdetails from '../screens/Myridelistdetails'
 const Stack=createNativeStackNavigator()
@@ -62,6 +62,7 @@ const MainStack = () => {
         <Stack.Screen name="ChatScreen" component={ChatScreen}/>
         <Stack.Screen name="NewPublishScreen" component={NewPublishScreen}/>
         <Stack.Screen name="PublishSuccess" component={PublishSuccess}/>
+        <Stack.Screen name="BookingConfirmation" component={BookingConfirmation}/>
 <Stack.Screen name="Myridelistdetails" component={Myridelistdetails}/>
 <Stack.Screen name='new' component={New}/>
        

@@ -18,7 +18,7 @@ import axios from 'axios';
 import * as Keychain from 'react-native-keychain';
 import { useFocusEffect } from '@react-navigation/native';
 
-const API_URL = 'https://api.squarebigha.com/oldApi/api/v1/rides';
+const API_URL = 'https://api.fusiontaxi.com/api/v1/rides';
 
 const PublishRides = () => {
   const [activeTab, setActiveTab] = useState('upcoming');
@@ -110,7 +110,7 @@ const PublishRides = () => {
             }
 
             const response = await axios.post(
-              `https://api.squarebigha.com/oldApi/api/v1/rides/${item.uuid}/cancel`,
+              `https://api.fusiontaxi.com/api/v1/rides/${item.uuid}/cancel`,
               {},
               {
                 headers: {
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   publishButton: {
-  backgroundColor: '#2563EB',
+  backgroundColor: '#0f3b60',
   paddingVertical: 10,
   paddingHorizontal: 16,
   borderRadius: 8,
@@ -839,7 +839,7 @@ subtitle: {
 },
 
 publishButton: {
-  backgroundColor: '#2563EB',
+  backgroundColor: '#0f3b60',
   paddingVertical: 11,
   paddingHorizontal: 14,
   borderRadius: 9,

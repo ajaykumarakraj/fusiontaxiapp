@@ -58,7 +58,7 @@ const uploadimage = async () => {
     console.log('Image URI:', formData);
 
     const res = await axios.post(
-      'https://api.squarebigha.com/oldApi/api/v1/profile/photo',
+      'https://api.fusiontaxi.com/api/v1/profile/photo',
       formData,
       {
         headers: {
@@ -173,7 +173,7 @@ const pickImage = async () => {
       console.log('Token found');
 
       const response = await axios.get(
-        'https://api.squarebigha.com/oldApi/api/v1/profile',
+        'https://api.fusiontaxi.com/api/v1/profile',
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -272,7 +272,7 @@ const pickImage = async () => {
     console.log('Profile Update Payload:', payload);
 
     const response = await axios.put(
-      'https://api.squarebigha.com/oldApi/api/v1/profile',
+      'https://api.fusiontaxi.com/api/v1/profile',
       payload,
       {
         headers: {
@@ -340,7 +340,7 @@ const pickImage = async () => {
   if (loading) {
     return (
       <View style={styles.loaderContainer}>
-        <ActivityIndicator size="large" color="#f40b0f" />
+        <ActivityIndicator size="large" color="#0f3b60" />
         <Text style={styles.loadingText}>
           Loading profile...
         </Text>
@@ -506,7 +506,7 @@ const pickImage = async () => {
           <Icon
             name="shield-checkmark-outline"
             size={22}
-            color="#f40b0f"
+            color="#0f3b60"
           />
         </View>
 
@@ -580,7 +580,7 @@ const styles = StyleSheet.create({
   header: {
      paddingTop: 40,
     height: 65,
-    backgroundColor: '#f40b0f',
+    backgroundColor: '#0f3b60',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: '#f40b0f',
+    backgroundColor: '#0f3b60',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 3,
@@ -650,7 +650,7 @@ const styles = StyleSheet.create({
   changePhoto: {
     marginTop: 10,
     fontSize: 13,
-    color: '#f40b0f',
+    color: '#0f3b60',
     fontWeight: '600',
   },
 
@@ -755,7 +755,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#f40b0f',
+    backgroundColor: '#0f3b60',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

@@ -131,7 +131,7 @@ const SelectTimeScreen = ({ route, navigation }) => {
         <Icon
           name="calendar-outline"
           size={24}
-          color="#1976D2"
+          color="#0f3b60"
         />
 
         <View style={{ marginLeft: 12 }}>
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
     fontSize: 16,
     fontWeight: "700",
-    color: "#1976D2",
+    color: "#0f3b60",
   },
 
   timeDisplay: {
@@ -360,7 +360,7 @@ const styles = StyleSheet.create({
   timeDisplayText: {
     fontSize: 42,
     fontWeight: "700",
-    color: "#1976D2",
+    color: "#0f3b60",
   },
 
   periodContainer: {
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
   },
 
   activePeriod: {
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
   },
 
   periodText: {
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
   },
 
   selectedNumber: {
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
   },
 
   selectedNumberText: {
@@ -456,14 +456,14 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
   },
 
   clockHand: {
     position: "absolute",
     width: 2,
     height: 100,
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
     bottom: "50%",
     left: "50%",
     marginLeft: -1,
@@ -485,7 +485,7 @@ const styles = StyleSheet.create({
   },
 
   activeSwitch: {
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
   },
 
   switchText: {
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
     bottom: 18,
     height: 54,
     borderRadius: 14,
-    backgroundColor: "#1976D2",
+    backgroundColor: "#0f3b60",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",

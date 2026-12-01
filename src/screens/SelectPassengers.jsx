@@ -58,7 +58,7 @@ const PassengerScreen = ({ navigation, route }) => {
           <Icon
             name="people-outline"
             size={40}
-            color="#1976D2"
+            color="#0f3b60"
           />
         </View>
 
@@ -122,7 +122,7 @@ const PassengerScreen = ({ navigation, route }) => {
             <Icon
               name="checkmark-circle"
               size={22}
-              color="#1976D2"
+              color="#0f3b60"
             />
 
             <Text style={styles.selectedInfoText}>
@@ -248,8 +248,8 @@ const styles = StyleSheet.create({
   },
 
   optionSelected: {
-    backgroundColor: '#1976D2',
-    borderColor: '#1976D2',
+    backgroundColor: '#0f3b60',
+    borderColor: '#0f3b60',
   },
 
   optionText: {
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   selectedInfoText: {
     marginLeft: 8,
     fontSize: 14,
-    color: '#1976D2',
+    color: '#0f3b60',
     fontWeight: '600',
   },
 
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
   continueButton: {
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#1976D2',
+    backgroundColor: '#0f3b60',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

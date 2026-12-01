@@ -221,7 +221,7 @@ useEffect(() => {
         {loading && (
           <ActivityIndicator
             size="small"
-            color="#f40b0f"
+            color="#0f3b60"
             style={styles.loader}
           />
         )}
@@ -241,7 +241,7 @@ useEffect(() => {
               <Icon
                 name="location-outline"
                 size={20}
-                color="#f40b0f"
+                color="#0f3b60"
               />
 
               <Text style={styles.suggestionText}>
@@ -272,7 +272,7 @@ useEffect(() => {
           <Icon
             name="location-outline"
             size={20}
-            color="#f40b0f"
+            color="#0f3b60"
           />
 
           <TextInput
@@ -301,7 +301,7 @@ useEffect(() => {
           <Icon
             name="navigate-outline"
             size={20}
-            color="#f40b0f"
+            color="#0f3b60"
           />
 
           <TextInput
@@ -337,7 +337,7 @@ useEffect(() => {
           <Icon
             name="calendar-outline"
             size={20}
-            color="#f40b0f"
+            color="#0f3b60"
           />
 
           <Text style={styles.text}>{date}</Text>
@@ -373,7 +373,7 @@ useEffect(() => {
             <Icon
               name="people-outline"
               size={20}
-              color="#f40b0f"
+              color="#0f3b60"
             />
             <Text style={styles.text}>Passengers</Text>
           </View>
@@ -419,7 +419,7 @@ export default Home;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#eff1e8',
     padding: 20,
     paddingTop: 40,
   },
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
     marginVertical: 20,
-    color: '#fff',
+    color: '#0f3b60',
   },
   card: {
     backgroundColor: '#fff',
@@ -513,7 +513,7 @@ const styles = StyleSheet.create({
     margin: 8,
   },
   searchBtn: {
-    backgroundColor: '#f40b0f',
+    backgroundColor: '#0f3b60',
     height: 54,
     borderRadius: 14,
     justifyContent: 'center',

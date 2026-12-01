@@ -18,7 +18,7 @@ import axios from 'axios';
 import * as Keychain from 'react-native-keychain';
 import { useFocusEffect } from '@react-navigation/native';
 
-const API_URL = 'https://api.squarebigha.com/oldApi/api/v1/my-bookings';
+const API_URL = 'https://api.fusiontaxi.com/api/v1/my-bookings';
 
 const MyRides = () => {
   const [activeTab, setActiveTab] = useState('upcoming');
@@ -110,7 +110,7 @@ console.log("ridesData",ridesData)
             }
 
             const response = await axios.post(
-              `https://api.squarebigha.com/oldApi/api/v1/rides/${item.uuid}/cancel`,
+              `https://api.fusiontaxi.com/api/v1/rides/${item.uuid}/cancel`,
               {},
               {
                 headers: {

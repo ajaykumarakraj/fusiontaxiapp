@@ -86,7 +86,7 @@ const ProfileScreen = () => {
       const token = credentials.password;
 
       const res = await axios.get(
-        'https://api.squarebigha.com/oldApi/api/v1/profile',
+        'https://api.fusiontaxi.com/api/v1/profile',
         {
           headers: {
             Authorization: `Bearer ${token}`,

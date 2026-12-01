@@ -17,7 +17,7 @@ const TabNavigator = () => {
       screenOptions={({ route }) => ({
         
         headerShown: false,
-        tabBarActiveTintColor: "#0A84FF",
+        tabBarActiveTintColor: "#0f3b60",
         tabBarInactiveTintColor: "#999",
         tabBarStyle: {
           height: 100,
