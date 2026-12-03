@@ -152,7 +152,7 @@ const handleLogout = () => {
           <Icon
             name={option.icon}
             size={21}
-            color="#E50914"
+            color="#0f3b60"
           />
         </View>
 
@@ -180,7 +180,7 @@ const handleLogout = () => {
       <View style={styles.loaderContainer}>
         <ActivityIndicator
           size="large"
-          color="#E50914"
+          color="#0f3b60"
         />
 
         <Text style={styles.loadingText}>
@@ -194,7 +194,7 @@ const handleLogout = () => {
     <View style={styles.container}>
       <StatusBar
         barStyle="light-content"
-        backgroundColor="#E50914"
+        backgroundColor="#0f3b60"
       />
 
       <ScrollView
@@ -284,7 +284,7 @@ const handleLogout = () => {
               <Icon
                 name="create-outline"
                 size={17}
-                color="#E50914"
+                color="#0f3b60"
               />
             </TouchableOpacity>
 
@@ -299,7 +299,7 @@ const handleLogout = () => {
             <Icon
               name="shield-checkmark"
               size={22}
-              color="#E50914"
+              color="#0f3b60"
             />
           </View>
 
@@ -366,7 +366,7 @@ const handleLogout = () => {
             <Icon
               name="log-out-outline"
               size={21}
-              color="#E50914"
+              color="#0f3b60"
             />
           </View>
 
@@ -377,7 +377,7 @@ const handleLogout = () => {
           <Icon
             name="chevron-forward"
             size={20}
-            color="#E50914"
+            color="#0f3b60"
           />
         </TouchableOpacity>
 
@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    backgroundColor: '#E50914',
+    backgroundColor: '#0f3b60',
     paddingTop: 40,
     paddingHorizontal: 18,
     paddingBottom: 55,
@@ -576,7 +576,7 @@ const styles = StyleSheet.create({
   },
 
   verifyButton: {
-    backgroundColor: '#E50914',
+    backgroundColor: '#0f3b60',
     paddingHorizontal: 15,
     paddingVertical: 9,
     borderRadius: 10,
@@ -667,7 +667,7 @@ const styles = StyleSheet.create({
     marginLeft: 13,
     fontSize: 15,
     fontWeight: '700',
-    color: '#E50914',
+    color: '#0f3b60',
   },
 
   version: {
