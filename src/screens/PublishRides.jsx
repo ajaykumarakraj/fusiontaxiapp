@@ -240,7 +240,7 @@ console.log("item")
   style={styles.card}
   activeOpacity={0.8}
   onPress={() => {
-    navigation.navigate('myridelistdetails', {
+    navigation.navigate('Publishlistdetails', {
       ride: item,
     });
   }}

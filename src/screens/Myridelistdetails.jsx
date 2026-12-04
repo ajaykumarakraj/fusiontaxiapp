@@ -8,6 +8,8 @@ import {
   TouchableOpacity,
   SafeAreaView,
   StatusBar,
+  Image,
+  Linking,
 } from 'react-native';
 
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -16,6 +18,20 @@ const Myridelistdetails = ({ navigation, route }) => {
   const booking = route?.params?.ride || {};
 
   const ride = booking.ride || {};
+  const driver = booking.driver || ride.driver || {};
+
+console.log("Driver Information:", driver);
+
+const driverName = driver.name || "Driver Name Not Available";
+const driverPhone = driver.phone || "Not available";
+const driverEmail = driver.email || "Not available";
+const driverPhoto = driver.profile_photo || null;
+const driverId = driver.id || "N/A";
+const driverDob = driver.date_of_birth || "Not available";
+const driverGender = driver.gender || "Not available";
+const driverStatus = driver.status || "Unknown";
+const driverKyc = driver.kyc_status || "Pending";
+const driverType = driver.user_type || "Driver";
 console.log("details data",ride)
   const pickup =
     booking.pickup_stop?.address ||
@@ -27,7 +43,7 @@ console.log("details data",ride)
     ride.to_address ||
     'Drop location not available';
 
-  console.log('Booking:', booking);
+  console.log('Booking:', booking.driver);
   
   console.log('Ride datartgg:', ride);
 
@@ -195,6 +211,156 @@ console.log("details data",ride)
             </Text>
           )}
         </View>
+
+{/* DRIVER INFORMATION */}
+<View style={styles.card}>
+  <View style={styles.driverHeader}>
+    <Text style={styles.sectionTitle}>Driver Information</Text>
+
+    <View style={styles.driverVerifiedBadge}>
+      <Text style={styles.driverVerifiedText}>Driver</Text>
+    </View>
+  </View>
+
+  {/* Driver Profile */}
+  <View style={styles.driverProfile}>
+    {driverPhoto ? (
+      <Image
+        source={{ uri: driverPhoto }}
+        style={styles.driverImage}
+        resizeMode="cover"
+      />
+    ) : (
+      <View style={styles.driverImagePlaceholder}>
+        <Ionicons name="person" size={35} color="#2563EB" />
+      </View>
+    )}
+
+    <View style={styles.driverProfileInfo}>
+      <Text style={styles.driverName}>{driverName}</Text>
+
+      <Text style={styles.driverSubText}>
+        Driver ID: #{driverId}
+      </Text>
+
+      <View style={styles.driverStatusRow}>
+        <View
+          style={[
+            styles.driverStatusBadge,
+            {
+              backgroundColor:
+                driverStatus.toLowerCase() === "active"
+                  ? "#DCFCE7"
+                  : "#FEE2E2",
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.driverStatusText,
+              {
+                color:
+                  driverStatus.toLowerCase() === "active"
+                    ? "#15803D"
+                    : "#DC2626",
+              },
+            ]}
+          >
+            {driverStatus}
+          </Text>
+        </View>
+
+        <View
+          style={[
+            styles.driverStatusBadge,
+            {
+              backgroundColor:
+                driverKyc.toLowerCase() === "completed"
+                  ? "#DBEAFE"
+                  : "#FEF3C7",
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.driverStatusText,
+              {
+                color:
+                  driverKyc.toLowerCase() === "completed"
+                    ? "#1D4ED8"
+                    : "#B45309",
+              },
+            ]}
+          >
+            KYC {driverKyc}
+          </Text>
+        </View>
+      </View>
+    </View>
+  </View>
+
+  <View style={styles.driverDivider} />
+
+  {/* Driver Details */}
+  <DetailRow
+    icon="call-outline"
+    label="Phone Number"
+    value={driverPhone}
+  />
+
+  <DetailRow
+    icon="mail-outline"
+    label="Email Address"
+    value={driverEmail}
+  />
+{/* 
+  <DetailRow
+    icon="calendar-outline"
+    label="Date of Birth"
+    value={driverDob}
+  /> */}
+
+  <DetailRow
+    icon="person-outline"
+    label="Gender"
+    value={driverGender}
+  />
+
+  <DetailRow
+    icon="car-outline"
+    label="User Type"
+    value={driverType}
+  />
+
+  {/* Contact Buttons */}
+  <View style={styles.driverActions}>
+    <TouchableOpacity
+      style={styles.callDriverButton}
+      onPress={() => {
+        if (driver.phone) {
+          Linking.openURL(`tel:${driver.phone}`);
+        }
+      }}
+      disabled={!driver.phone}
+    >
+      <Ionicons name="call" size={18} color="#FFFFFF" />
+      <Text style={styles.callDriverText}>Call Driver</Text>
+    </TouchableOpacity>
+
+    <TouchableOpacity
+      style={styles.messageDriverButton}
+      onPress={() => {
+        if (driver.phone) {
+          Linking.openURL(`sms:${driver.phone}`);
+        }
+      }}
+      disabled={!driver.phone}
+    >
+      <Ionicons name="chatbubble-outline" size={18} color="#0F3B60" />
+      <Text style={styles.messageDriverText}>Message</Text>
+    </TouchableOpacity>
+  </View>
+</View>
 
         {/* Travel Details */}
         <View style={styles.card}>
@@ -664,4 +830,128 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginLeft: 8,
   },
+  
+driverHeader: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+},
+
+driverVerifiedBadge: {
+  backgroundColor: "#EFF6FF",
+  paddingHorizontal: 12,
+  paddingVertical: 6,
+  borderRadius: 20,
+},
+
+driverVerifiedText: {
+  color: "#2563EB",
+  fontSize: 11,
+  fontWeight: "700",
+},
+
+driverProfile: {
+  flexDirection: "row",
+  alignItems: "center",
+  marginBottom: 18,
+},
+
+driverImage: {
+  width: 78,
+  height: 78,
+  borderRadius: 18,
+  backgroundColor: "#E2E8F0",
+},
+
+driverImagePlaceholder: {
+  width: 78,
+  height: 78,
+  borderRadius: 18,
+  backgroundColor: "#DBEAFE",
+  alignItems: "center",
+  justifyContent: "center",
+},
+
+driverProfileInfo: {
+  flex: 1,
+  marginLeft: 15,
+},
+
+driverName: {
+  fontSize: 18,
+  fontWeight: "800",
+  color: "#0F172A",
+},
+
+driverSubText: {
+  fontSize: 12,
+  color: "#64748B",
+  marginTop: 5,
+},
+
+driverStatusRow: {
+  flexDirection: "row",
+  flexWrap: "wrap",
+  gap: 7,
+  marginTop: 9,
+},
+
+driverStatusBadge: {
+  paddingHorizontal: 9,
+  paddingVertical: 5,
+  borderRadius: 20,
+},
+
+driverStatusText: {
+  fontSize: 10,
+  fontWeight: "700",
+  textTransform: "capitalize",
+},
+
+driverDivider: {
+  height: 1,
+  backgroundColor: "#E5E7EB",
+  marginBottom: 20,
+},
+
+driverActions: {
+  flexDirection: "row",
+  gap: 12,
+  marginTop: 5,
+},
+
+callDriverButton: {
+  flex: 1,
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#0F3B60",
+  paddingVertical: 14,
+  borderRadius: 12,
+  gap: 8,
+},
+
+callDriverText: {
+  color: "#FFFFFF",
+  fontWeight: "700",
+  fontSize: 13,
+},
+
+messageDriverButton: {
+  flex: 1,
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#EFF6FF",
+  paddingVertical: 14,
+  borderRadius: 12,
+  gap: 8,
+},
+
+messageDriverText: {
+  color: "#0F3B60",
+  fontWeight: "700",
+  fontSize: 13,
+},
+
 });
