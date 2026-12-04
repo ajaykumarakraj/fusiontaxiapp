@@ -42,42 +42,94 @@ const formatDuration = (seconds) => {
 };
 
 
-const booking=async()=>{
-//  navigation.navigate('BookingConfirmation');
-try {
-  // console.log("run tha code")
-  const credentials = await Keychain.getGenericPassword();
-  
-      if (!credentials) {
-        Alert.alert('Session Expired', 'Please login again.');
-        return;
-      }
-  
-      const token = credentials.password;
-   const   payload={
 
-    seats_requested: persons,
-    pickup_stop_id: rideDetail.pickup_stop_id,
-    dropoff_stop_id: rideDetail.dropoff_stop_id,
-    passenger_note: "I have one small bag."
+const booking = async () => {
+  try {
+    const credentials = await Keychain.getGenericPassword();
 
-      }
-      console.log("post data",payload)
-  const res=await axios.post(`https://api.fusiontaxi.com/api/v1/rides/${ride.uuid}/book`,payload,{
-    headers:{
-      Authorization:`Bearer ${token}`
+    if (!credentials) {
+      Alert.alert('Session Expired', 'Please login again.');
+      return;
     }
-  })
-  if(res.data.success){
-      console.log("response",res.data)
-    navigation.navigate('BookingConfirmation', { bookingData: res.data.data });
 
+    const token = credentials.password;
+
+    // STEP 1: CHECK KYC STATUS
+    const kycResponse = await axios.get(
+      'https://api.fusiontaxi.com/api/v1/kyc-status',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+      }
+    );
+
+    console.log('KYC Status:', kycResponse.data);
+
+    // STEP 2: REDIRECT IF KYC IS NOT VERIFIED
+    if (kycResponse.data.kyc_status !== true) {
+      Alert.alert(
+        'KYC Verification Required',
+        'Please complete your KYC verification before booking a ride.',
+        [
+          {
+            text: 'Verify Now',
+            onPress: () => navigation.navigate('KycDocuments'),
+          },
+        ]
+      );
+
+      return;
+    }
+
+    // STEP 3: BOOK RIDE IF KYC VERIFIED
+    const payload = {
+      seats_requested: persons,
+      pickup_stop_id: rideDetail.pickup_stop_id,
+      dropoff_stop_id: rideDetail.dropoff_stop_id,
+      passenger_note: 'I have one small bag.',
+    };
+
+    console.log('Post data:', payload);
+
+    const res = await axios.post(
+      `https://api.fusiontaxi.com/api/v1/rides/${ride.uuid}/book`,
+      payload,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+      }
+    );
+
+    if (res.data.success) {
+      console.log('Booking Response:', res.data);
+
+      navigation.navigate('BookingConfirmation', {
+        bookingData: res.data.data,
+      });
+    }
+
+  } catch (error) {
+    console.log(
+      'Booking Error:',
+      error.response?.data || error.message
+    );
+
+    if (error.response?.status === 401) {
+      Alert.alert('Session Expired', 'Please login again.');
+    } else {
+      Alert.alert(
+        'Error',
+        error.response?.data?.message ||
+          'Unable to book ride. Please try again.'
+      );
+    }
   }
-
-} catch (error) {
-  console.log(error)
-}
-}
+};
 
   
   const getDetail = async () => {

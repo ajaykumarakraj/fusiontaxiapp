@@ -26,11 +26,11 @@ const SettingsScreen = ({navigation}) => {
       subtitle: 'Get help and contact support',
       icon: 'help-circle-outline',
     },
-    {
-      title: 'Payment Method',
-      subtitle: 'Manage your payment methods',
-      icon: 'card-outline',
-    },
+    // {
+    //   title: 'Payment Method',
+    //   subtitle: 'Manage your payment methods',
+    //   icon: 'card-outline',
+    // },
     {
       title: 'Terms & Conditions',
       subtitle: 'Read our terms and conditions',
@@ -68,7 +68,7 @@ const SettingsScreen = ({navigation}) => {
             onPress={() => handlePress(item.title)}>
 
             <View style={styles.iconBox}>
-              <Icon name={item.icon} size={24} color="#E50914" />
+              <Icon name={item.icon} size={24} color="#0f3b60" />
             </View>
 
             <View style={styles.textContainer}>

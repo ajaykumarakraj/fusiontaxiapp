@@ -450,20 +450,23 @@ const pickImage = async () => {
               color="#777"
             />
 
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your email"
-              placeholderTextColor="#aaa"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              value={profile.email}
-              onChangeText={text =>
-                setProfile(prev => ({
-                  ...prev,
-                  email: text,
-                }))
-              }
-            />
+          <TextInput
+  style={styles.input}
+  placeholder="Enter your email"
+  placeholderTextColor="#aaa"
+  keyboardType="email-address"
+  autoCapitalize="none"
+  autoCorrect={false}
+  editable={false} // Make the email field non-editable
+  selectTextOnFocus={true}
+  value={profile.email || ''}
+  onChangeText={(text) => {
+    setProfile(prev => ({
+      ...prev,
+      email: text,
+    }));
+  }}
+/>
           </View>
         </View>
 
@@ -578,7 +581,7 @@ const styles = StyleSheet.create({
   },
 
   header: {
-     paddingTop: 40,
+     paddingTop: 20,
     height: 65,
     backgroundColor: '#0f3b60',
     flexDirection: 'row',

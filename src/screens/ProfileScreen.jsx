@@ -228,9 +228,9 @@ const handleLogout = () => {
           <View style={styles.profileCard}>
 
             <View style={styles.avatarWrapper}>
-              {user?.avatar ? (
+              {user?.profile_photo ? (
                 <Image
-                  source={{uri: user.avatar}}
+                  source={{uri: user.profile_photo}}
                   style={styles.avatar}
                 />
               ) : (

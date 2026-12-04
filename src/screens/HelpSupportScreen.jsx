@@ -17,37 +17,37 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 const HelpSupportScreen = ({navigation}) => {
   const [search, setSearch] = useState('');
 
-  const topics = [
-    {
-      id: '1',
-      title: 'Booking a ride',
-      subtitle: 'Booking, cancellation and ride requests',
-      icon: 'car-outline',
-    },
-    {
-      id: '2',
-      title: 'Payments & refunds',
-      subtitle: 'Payment methods, charges and refunds',
-      icon: 'card-outline',
-    },
-    {
-      id: '3',
-      title: 'Ride details',
-      subtitle: 'Pickup, drop-off and ride information',
-      icon: 'location-outline',
-    },
-    {
-      id: '4',
-      title: 'Account & profile',
-      subtitle: 'Manage your account and personal details',
-      icon: 'person-outline',
-    },
-  ];
+  // const topics = [
+  //   {
+  //     id: '1',
+  //     title: 'Booking a ride',
+  //     subtitle: 'Booking, cancellation and ride requests',
+  //     icon: 'car-outline',
+  //   },
+  //   {
+  //     id: '2',
+  //     title: 'Payments & refunds',
+  //     subtitle: 'Payment methods, charges and refunds',
+  //     icon: 'card-outline',
+  //   },
+  //   {
+  //     id: '3',
+  //     title: 'Ride details',
+  //     subtitle: 'Pickup, drop-off and ride information',
+  //     icon: 'location-outline',
+  //   },
+  //   {
+  //     id: '4',
+  //     title: 'Account & profile',
+  //     subtitle: 'Manage your account and personal details',
+  //     icon: 'person-outline',
+  //   },
+  // ];
 
-  const filteredTopics = topics.filter(item =>
-    item.title.toLowerCase().includes(search.toLowerCase()) ||
-    item.subtitle.toLowerCase().includes(search.toLowerCase()),
-  );
+  // const filteredTopics = topics.filter(item =>
+  //   item.title.toLowerCase().includes(search.toLowerCase()) ||
+  //   item.subtitle.toLowerCase().includes(search.toLowerCase()),
+  // );
 
   const openLink = async url => {
     try {
@@ -154,12 +154,12 @@ const HelpSupportScreen = ({navigation}) => {
         </View>
 
         {/* Popular Topics */}
-        <View style={styles.sectionHeader}>
+        {/* <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Popular topics</Text>
           <Text style={styles.sectionCaption}>Browse help topics</Text>
-        </View>
+        </View> */}
 
-        <View style={styles.topicsContainer}>
+        {/* <View style={styles.topicsContainer}>
           {filteredTopics.length > 0 ? (
             filteredTopics.map(item => (
               <TouchableOpacity
@@ -196,7 +196,7 @@ const HelpSupportScreen = ({navigation}) => {
               </Text>
             </View>
           )}
-        </View>
+        </View> */}
 
         {/* Contact Support */}
         <View style={styles.sectionHeader}>
@@ -209,10 +209,10 @@ const HelpSupportScreen = ({navigation}) => {
             icon="call-outline"
             title="Call support"
             subtitle="Speak directly with our team"
-            onPress={() => openLink('tel:+911234567890')}
+            onPress={() => openLink('tel:9266305400')}
           />
 
-          <ContactCard
+          {/* <ContactCard
             icon="chatbubble-ellipses-outline"
             title="Chat with us"
             subtitle="Get assistance with your ride"
@@ -230,14 +230,14 @@ const HelpSupportScreen = ({navigation}) => {
                 ],
               )
             }
-          />
+          /> */}
 
           <ContactCard
             icon="mail-outline"
             title="Email support"
             subtitle="Send us your questions or feedback"
-            onPress={() =>
-              openLink('mailto:support@fusiontaxi.com')
+            onPress={() => 
+              openLink('mailto:info@fusiontaxi.com')
             }
           />
         </View>

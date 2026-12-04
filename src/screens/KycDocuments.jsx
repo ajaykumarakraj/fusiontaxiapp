@@ -621,6 +621,7 @@ console.log("JSON API SUCCESS:", response.data);
             keyboardType="email-address"
             autoCapitalize="none"
             value={form.email}
+             editable={false} 
             onChangeText={(v) => updateForm("email", v)}
           />
 

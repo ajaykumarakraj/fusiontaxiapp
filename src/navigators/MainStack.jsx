@@ -10,7 +10,7 @@ import SelectDateScreen from "../screens/SelectDateScreen"
 import PassengerScreen from "../screens/SelectPassengers"
 import PricePerSeatScreen from "../screens/PricePerSeatScreen"
 import EditProfile from "../screens/EditProfile"
-import VerifyKYC  from "../screens/VerifyKYC"
+// import VerifyKYC  from "../screens/VerifyKYC"
 import KycDocuments from "../screens/KycDocuments"
 import SettingsScreen from "../screens/SettingsScreen"
 import TravelPreferences from "../screens/TravelPreferences"
@@ -45,7 +45,7 @@ const MainStack = () => {
         <Stack.Screen name="SelectPassenger" component={PassengerScreen}/>
         <Stack.Screen name="PricePerSeat" component={PricePerSeatScreen}/>
         <Stack.Screen name="EditProfile" component={EditProfile}/>
-        <Stack.Screen name="VerifyKYC" component={VerifyKYC} />
+        {/* <Stack.Screen name="VerifyKYC" component={VerifyKYC} /> */}
         <Stack.Screen name="KycDocuments" component={KycDocuments}/>
         <Stack.Screen name="Settings" component={SettingsScreen}/>
         <Stack.Screen name="TravelPreferences" component={TravelPreferences}/>

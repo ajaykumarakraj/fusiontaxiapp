@@ -20,8 +20,8 @@ const TabNavigator = () => {
         tabBarActiveTintColor: "#0f3b60",
         tabBarInactiveTintColor: "#999",
         tabBarStyle: {
-          height: 100,
-          paddingBottom: 8,
+          height: "auto",
+          paddingBottom: 50,
         },
         tabBarIcon: ({ color, size }) => {
           let iconName;

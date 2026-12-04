@@ -135,7 +135,7 @@ const BookingConfirmation = ({ navigation, route }) => {
           <Text style={styles.cardTitle}>Passenger Details</Text>
 
           <View style={styles.passengerRow}>
-            <Ionicons name="person-circle-outline" size={35} color="#2563EB" />
+            <Ionicons name="person-circle-outline" size={35} color="#0f3b60" />
             <View>
               <Text style={styles.passengerName}>
                 {booking?.passenger?.name || 'Passenger'}
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
   },
   bookingId: {
     fontSize: 17,
-    color: '#2563EB',
+    color: '#0f3b60',
     fontWeight: '800',
     marginTop: 4,
   },

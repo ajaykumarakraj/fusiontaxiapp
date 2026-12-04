@@ -217,7 +217,7 @@ const credentials = await Keychain.getGenericPassword();
             <Icon
               name="car-sport-outline"
               size={38}
-              color="#E50914"
+              color="#0f3b60"
             />
           </View>
 
@@ -544,8 +544,8 @@ const styles = StyleSheet.create({
   },
 
   selectedOption: {
-    backgroundColor: '#E50914',
-    borderColor: '#E50914',
+    backgroundColor: '#0f3b60',
+    borderColor: '#0f3b60',
   },
 
   optionText: {
@@ -598,8 +598,8 @@ const styles = StyleSheet.create({
   },
 
   selectedFuel: {
-    backgroundColor: '#E50914',
-    borderColor: '#E50914',
+    backgroundColor: '#0f3b60',
+    borderColor: '#0f3b60',
   },
 
   fuelText: {
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
 
   saveButton: {
     height: 52,
-    backgroundColor: '#E50914',
+    backgroundColor: '#0f3b60',
     borderRadius: 12,
     flexDirection: 'row',
     justifyContent: 'center',

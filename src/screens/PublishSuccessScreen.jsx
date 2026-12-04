@@ -49,7 +49,7 @@ const PublishSuccessScreen = ({ navigation, route }) => {
               <Ionicons
                 name="location-outline"
                 size={22}
-                color="#2563EB"
+                color="#0f3b60"
               />
 
               <View style={styles.detailTextContainer}>
@@ -79,7 +79,7 @@ const PublishSuccessScreen = ({ navigation, route }) => {
               <Ionicons
                 name="calendar-outline"
                 size={22}
-                color="#2563EB"
+                color="#0f3b60"
               />
 
               <View style={styles.detailTextContainer}>
@@ -99,7 +99,7 @@ const PublishSuccessScreen = ({ navigation, route }) => {
           <Ionicons
             name="information-circle-outline"
             size={22}
-            color="#2563EB"
+            color="#0f3b60"
           />
 
           <Text style={styles.infoText}>
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
 
   primaryButton: {
     height: 54,
-    backgroundColor: '#2563EB',
+    backgroundColor: '#0f3b60',
     borderRadius: 12,
     flexDirection: 'row',
     alignItems: 'center',

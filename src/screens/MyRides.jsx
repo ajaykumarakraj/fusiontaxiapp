@@ -745,7 +745,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   publishButton: {
-  backgroundColor: '#2563EB',
+  backgroundColor: '#0f3b60',
   paddingVertical: 10,
   paddingHorizontal: 16,
   borderRadius: 8,
@@ -790,7 +790,7 @@ subtitle: {
 },
 
 publishButton: {
-  backgroundColor: '#2563EB',
+  backgroundColor: '#0f3b60',
   paddingVertical: 11,
   paddingHorizontal: 14,
   borderRadius: 9,

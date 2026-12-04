@@ -88,121 +88,153 @@ console.log('ReviewRideScreen - rideData:', rideData);
   };
 
   const handlePostRide = async () => {
-    if (loading) return;
+  if (loading) return;
 
-    if (!car.id || !car.user_id) {
-      Alert.alert('Error', 'Please select a valid car.');
+  if (!car.id || !car.user_id) {
+    Alert.alert('Error', 'Please select a valid car.');
+    return;
+  }
+
+  if (!rideData.from || !rideData.to) {
+    Alert.alert('Error', 'Pickup and drop locations are required.');
+    return;
+  }
+
+  if (!rideData.date || !rideData.time) {
+    Alert.alert('Error', 'Please select the departure date and time.');
+    return;
+  }
+
+  if (passengers < 1 || pricePerSeat < 1) {
+    Alert.alert('Error', 'Please check passengers and seat price.');
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    const credentials = await Keychain.getGenericPassword();
+
+    if (!credentials) {
+      Alert.alert('Session Expired', 'Please login again.');
       return;
     }
 
-    if (!rideData.from || !rideData.to) {
-      Alert.alert('Error', 'Pickup and drop locations are required.');
-      return;
-    }
-
-    if (!rideData.date || !rideData.time) {
-      Alert.alert('Error', 'Please select the departure date and time.');
-      return;
-    }
-
-    if (passengers < 1 || pricePerSeat < 1) {
-      Alert.alert('Error', 'Please check passengers and seat price.');
-      return;
-    }
-
-    try {
-      setLoading(true);
-
-      const credentials = await Keychain.getGenericPassword();
-
-      if (!credentials) {
-        Alert.alert('Session Expired', 'Please login again.');
-        return;
-      }
-
-      const pickupCoordinates = getCoordinates(pickup);
-      const dropCoordinates = getCoordinates(drop);
-
-
-const formattedStops = (rideData.stopDetails || []).map(stop => ({
-  name: stop.name,
-  address: stop.address,
-  latitude: Number(stop.latitude),
-  longitude: Number(stop.longitude),
-  place_id: stop.place_id,
-}));
-
-      const payload = {
-        vehicle_id: car.id,
-        driver_id: car.user_id,
-
-        from_address: pickup,
-        from_latitude: rideData.from_latitude,
-        from_longitude: rideData.from_longitude,
-from_place_id:rideData.from_place_id,
-
-        to_address: drop,
-        to_latitude: rideData.to_latitude ,
-        to_longitude: rideData.to_longitude ,
-to_place_id:rideData.to_place_id,
-        departure_date: rideData.date,
-        departure_time: rideData.time,
-
-        total_seats: passengers,
-        available_seats: passengers,
-        price_per_seat: pricePerSeat,
-
-        notes: 'Comfortable ride. One small luggage allowed.',
-        booking_type: 'instant',
-
-        smoking_allowed: false,
-        pets_allowed: false,
-        music_allowed: true,
-
-        stops: formattedStops,
-        total_distance_km:rideData.distance_km,
-estimated_duration_second:rideData.duration_seconds
-      };
-
-      console.log('Post Ride Payload:', payload);
-
-      const response = await axios.post(API_URL, payload, {
+    // STEP 1: CHECK KYC STATUS FIRST
+    const kycResponse = await axios.get(
+      'https://api.fusiontaxi.com/api/v1/kyc-status',
+      {
         headers: {
           Authorization: `Bearer ${credentials.password}`,
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-      });
+      }
+    );
 
-      console.log('Ride posted successfully:', response.data);
+    console.log('KYC Status:', kycResponse.data);
 
+    // STEP 2: REDIRECT IF KYC IS NOT VERIFIED
+    if (kycResponse.data.kyc_status !== true) {
       Alert.alert(
-        'Success',
-        'Your ride has been posted successfully.',
+        'KYC Verification Required',
+        'Please complete your KYC verification before posting a ride.',
         [
           {
-            text: 'OK',
-            onPress: () => navigation.navigate('PublishSuccess'),
-             
+            text: 'Verify Now',
+            onPress: () => navigation.navigate('KycDocuments'),
           },
-        ],
-      );
-    } catch (error) {
-      console.error(
-        'Error posting ride:',
-        error.response?.data || error.message,
+        ]
       );
 
+      return;
+    }
+
+    // STEP 3: POST RIDE ONLY IF KYC VERIFIED
+
+    const formattedStops = (rideData.stopDetails || []).map(stop => ({
+      name: stop.name,
+      address: stop.address,
+      latitude: Number(stop.latitude),
+      longitude: Number(stop.longitude),
+      place_id: stop.place_id,
+    }));
+
+    const payload = {
+      vehicle_id: car.id,
+      driver_id: car.user_id,
+
+      from_address: pickup,
+      from_latitude: rideData.from_latitude,
+      from_longitude: rideData.from_longitude,
+      from_place_id: rideData.from_place_id,
+
+      to_address: drop,
+      to_latitude: rideData.to_latitude,
+      to_longitude: rideData.to_longitude,
+      to_place_id: rideData.to_place_id,
+
+      departure_date: rideData.date,
+      departure_time: rideData.time,
+
+      total_seats: passengers,
+      available_seats: passengers,
+      price_per_seat: pricePerSeat,
+
+      notes: 'Comfortable ride. One small luggage allowed.',
+      booking_type: 'instant',
+
+      smoking_allowed: false,
+      pets_allowed: false,
+      music_allowed: true,
+
+      stops: formattedStops,
+      total_distance_km: rideData.distance_km,
+      estimated_duration_second: rideData.duration_seconds,
+    };
+
+    console.log('Post Ride Payload:', payload);
+
+    const response = await axios.post(API_URL, payload, {
+      headers: {
+        Authorization: `Bearer ${credentials.password}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+    });
+
+    console.log('Ride posted successfully:', response.data);
+
+    Alert.alert(
+      'Success',
+      'Your ride has been posted successfully.',
+      [
+        {
+          text: 'OK',
+          onPress: () => navigation.navigate('PublishSuccess'),
+        },
+      ]
+    );
+
+  } catch (error) {
+    console.error(
+      'Error posting ride:',
+      error.response?.data || error.message
+    );
+
+    if (error.response?.status === 401) {
+      Alert.alert('Session Expired', 'Please login again.');
+    } else {
       Alert.alert(
         'Error',
         error.response?.data?.message ||
-          'Unable to post ride. Please try again.',
+          'Unable to post ride. Please try again.'
       );
-    } finally {
-      setLoading(false);
     }
-  };
 
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}

@@ -35,7 +35,7 @@ const New = ({ navigation, route }) => {
   const DetailRow = ({ icon, label, value }) => (
     <View style={styles.detailRow}>
       <View style={styles.iconBox}>
-        <Ionicons name={icon} size={20} color="#2563EB" />
+        <Ionicons name={icon} size={20} color="#0f3b60" />
       </View>
 
       <View style={styles.detailText}>
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#2563EB',
+    backgroundColor: '#0f3b60',
   },
   routeLine: {
     height: 48,
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   backToRidesButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#0f3b60',
     paddingVertical: 15,
     borderRadius: 12,
     alignItems: 'center',
